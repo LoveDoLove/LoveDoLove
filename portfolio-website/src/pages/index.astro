@@ -53,14 +53,18 @@ const skills = [
   { heading: "Backend & APIs", values: ["C#", ".NET", "ASP.NET Core", "Razor", "Node.js", "Hono", "REST APIs", "EF Core"] },
   { heading: "Databases", values: ["SQL", "SQL Server", "SQLite", "MySQL", "Cloudflare D1", "Data modeling"] },
   { heading: "Cloud & delivery", values: ["Cloudflare Workers", "R2", "AWS CodeCommit", "Git", "GitHub Actions", "Linux", "CI/CD"] },
+];
+const appliedSkills = [
   { heading: "Payments & integrations", values: ["PayPal", "Stripe Billing", "Stripe Checkout", "Signed webhooks", "Clerk", "OAuth 2.0", "SFTP", "Dropbox"] },
+  { heading: "Additional web development", values: ["PHP", "Laravel", "Blade", "WordPress", "Tailwind CSS"] },
   { heading: "Applied AI & ML", values: ["Python", "TensorFlow / Keras", "scikit-learn", "NLP"] },
+  { heading: "Developer tooling", values: ["MCP", "SQLite FTS5", "PowerShell", "Shell", "Windows tools", "WPF", "FreeBSD"] },
 ];
 const otherSkills = [
-  { heading: "Additional web stacks", values: ["PHP", "Laravel", "Blade", "Vue", "Express", "Next.js", "Astro", "WordPress", "Tailwind CSS"] },
-  { heading: "Mobile & connected systems", values: ["Flutter", "Dart", "Supabase", "Arduino", "MQTT"] },
+  { heading: "Earlier web projects", values: ["Vue", "Express", "Next.js", "Astro"] },
+  { heading: "Mobile coursework", values: ["Flutter", "Dart", "Supabase"] },
   { heading: "Programming coursework", values: ["Java", "Java EE", "JSP", "Servlets", "C", "Data structures", "Algorithms", "Assembly basics"] },
-  { heading: "Developer tooling & systems", values: ["MCP", "SQLite FTS5", "PowerShell", "Shell", "Windows tools", "WPF", "FreeBSD"] },
+  { heading: "Connected systems coursework", values: ["Arduino", "MQTT"] },
 ];
 ---
 <!doctype html>
@@ -193,9 +197,12 @@ const otherSkills = [
       </section>
 
       <section id="skills" class="section" aria-labelledby="skills-heading">
-        <div class="section-head"><div><p class="eyebrow">03 / Toolkit</p><h2 id="skills-heading">Technical skills.</h2></div><p>Core development work, integrations and a broader toolkit demonstrated across personal and university projects.</p></div>
+        <div class="section-head"><div><p class="eyebrow">03 / Toolkit</p><h2 id="skills-heading">Technical skills.</h2></div><p>Prioritized by the work I can demonstrate most clearly, not by the number of technologies listed.</p></div>
+        <div class="skills-subhead primary-subhead"><h3><span class="priority-pill">01</span> Primary focus</h3><p>Most relevant to my recent full-stack product work, final-year project and internships.</p></div>
         <div class="skills-grid core-skills">{skills.map((group,i) => <article class="skill"><span class="project-index">0{i+1}</span><h3>{group.heading}</h3><ul class="chips">{group.values.map(v=><li>{v}</li>)}</ul></article>)}</div>
-        <div class="skills-subhead"><h3>Additional project &amp; coursework practice</h3><p>Technologies used in other projects or coursework, rather than claims of specialist proficiency.</p></div>
+        <div class="skills-subhead"><h3><span class="priority-pill">02</span> Applied project experience</h3><p>Used in specific personal or academic projects; not my primary specialization.</p></div>
+        <div class="skills-grid applied-skills">{appliedSkills.map(group => <article class="skill"><h3>{group.heading}</h3><ul class="chips">{group.values.map(v=><li>{v}</li>)}</ul></article>)}</div>
+        <div class="skills-subhead"><h3><span class="priority-pill">03</span> Earlier project &amp; coursework exposure</h3><p>Technologies I have worked with in earlier projects or coursework, not claims of advanced proficiency.</p></div>
         <div class="skills-grid additional-skills">{otherSkills.map(group => <article class="skill"><h3>{group.heading}</h3><ul class="chips">{group.values.map(v=><li>{v}</li>)}</ul></article>)}</div>
       </section>
       <section id="contact" class="contact" aria-labelledby="contact-heading">
@@ -274,12 +281,12 @@ const otherSkills = [
   .search-control button{border:1px solid var(--line);background:white;color:var(--accent);font:inherit;font-size:13px;font-weight:700;border-radius:7px;padding:8px 14px;cursor:pointer}
   #project-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;padding-bottom:10px;white-space:nowrap}.project-empty{border:1px solid var(--line);border-radius:12px;background:#fff;padding:28px;color:var(--muted)}
   @media(max-width:680px){.project-search{align-items:stretch;flex-direction:column;gap:6px;padding:12px}.search-control input{font-size:16px}.search-control button{min-height:44px}#project-count{padding:0}.project-nav a{min-height:36px;display:inline-flex;align-items:center}.small-link{display:inline-flex;align-items:center;min-height:36px}.social a{display:inline-flex;align-items:center;min-height:32px}.nav-resume{min-height:40px;display:flex;align-items:center}}
-  .skills-grid.core-skills{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .skills-grid.core-skills{grid-template-columns:repeat(4,minmax(0,1fr))}
   .skills-subhead{margin-top:25px;margin-bottom:13px;display:flex;gap:14px;align-items:baseline;justify-content:space-between}.skills-subhead h3{font-size:20px;letter-spacing:-.035em;line-height:1.25}.skills-subhead p{font-size:13px;color:var(--muted);max-width:470px}
-  .additional-skills .skill h3{margin-top:0;color:var(--ink)}.additional-skills .skill{background:#f0f4ef}.academic-source{border-top:none;padding-top:0;font-size:11px;margin-top:auto}
+  .applied-skills .skill h3,.additional-skills .skill h3{margin-top:0;color:var(--ink)}.priority-pill{display:inline-block;font:700 11px ui-monospace,monospace;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);border-radius:5px;padding:4px 7px;margin-right:5px;vertical-align:middle}.primary-subhead{margin-top:0}.additional-skills .skill{background:#f0f4ef}.academic-source{border-top:none;padding-top:0;font-size:11px;margin-top:auto}
   @media(max-width:960px){.skills-grid.core-skills{grid-template-columns:repeat(2,minmax(0,1fr))}.skills-subhead{flex-direction:column;gap:5px}}
   .skills-grid .chips li{font-size:12px}
-  @media(max-width:480px){.skills-grid.core-skills,.skills-grid.additional-skills{grid-template-columns:1fr}.skills-grid .skill{padding:17px}.skills-grid .skill h3{margin-top:9px}}
+  @media(max-width:480px){.skills-grid.core-skills,.skills-grid.applied-skills,.skills-grid.additional-skills{grid-template-columns:1fr}.skills-grid .skill{padding:17px}.skills-grid .skill h3{margin-top:9px}}
   /* Native, interruptible scrolling; motion never hides content or changes layout. */
   @media(prefers-reduced-motion:no-preference){
     html{scroll-behavior:smooth}

@@ -55,32 +55,31 @@ Automated migration of 15+ GitLab repositories to AWS CodeCommit using Git and A
 
 ## 03 · Engineering toolkit
 
+### Primary focus
+
+My current full-stack development focus, supported by CREVIA, EpiRead and internship work.
+
 **Frontend**  
 `React` `TypeScript` `JavaScript` `HTML` `CSS` `Vite`
 
 **Backend & APIs**  
 `C#/.NET` `ASP.NET Core` `Razor` `Node.js` `Hono` `REST APIs` `EF Core`
 
-**Databases**  
-`SQL` `SQL Server` `SQLite` `MySQL` `Cloudflare D1`
+**Databases & cloud delivery**  
+`SQL` `SQL Server` `SQLite` `MySQL` `Cloudflare Workers/D1/R2` `AWS CodeCommit` `Git` `GitHub Actions` `Linux` `CI/CD`
 
-**Cloud & delivery**  
-`Cloudflare Workers/R2` `AWS CodeCommit` `Git` `GitHub Actions` `Linux` `CI/CD`
+### Applied project experience
 
-**Payments & integrations**  
-`PayPal` `Stripe Billing/Checkout` `Signed webhooks` `Clerk` `OAuth 2.0` `SFTP` `Dropbox`
-
-**Applied AI & ML**  
-`Python` `TensorFlow/Keras` `scikit-learn` `NLP`
-
-### Additional project & coursework practice
-
-- **Web:** PHP, Laravel, Blade, Vue, Express, Next.js, Astro, WordPress, Tailwind CSS
-- **Mobile & connected systems:** Flutter, Dart, Supabase, Arduino, MQTT
-- **Programming coursework:** Java, Java EE, JSP, Servlets, C, data structures, algorithms, assembly basics
+- **Payments & integrations:** PayPal, Stripe Billing/Checkout, signed webhooks, Clerk, OAuth 2.0, SFTP, Dropbox
+- **Additional web development:** PHP, Laravel, Blade, WordPress, Tailwind CSS
+- **Applied AI & ML:** Python, TensorFlow/Keras, scikit-learn, NLP
 - **Developer tooling:** MCP, SQLite FTS5, PowerShell, Shell, WPF, FreeBSD
 
-These are technologies demonstrated by personal and university projects, not claims of specialist proficiency.
+### Earlier project & coursework exposure
+
+Vue, Express, Next.js, Astro; Flutter, Dart, Supabase; Java, Java EE, JSP, Servlets, C, data structures, algorithms, assembly basics; Arduino, MQTT.
+
+Listed by the depth and relevance of demonstrable project experience, not as claims of advanced proficiency in every technology.
 
 ## 04 · Education & training
 
