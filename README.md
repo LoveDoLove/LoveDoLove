@@ -58,14 +58,29 @@ Automated migration of 15+ GitLab repositories to AWS CodeCommit using Git and A
 **Frontend**  
 `React` `TypeScript` `JavaScript` `HTML` `CSS` `Vite`
 
-**Backend & data**  
-`C#` `ASP.NET Core` `Node.js` `Hono` `REST APIs` `EF Core` `SQL Server` `SQLite` `MySQL`
+**Backend & APIs**  
+`C#/.NET` `ASP.NET Core` `Razor` `Node.js` `Hono` `REST APIs` `EF Core`
+
+**Databases**  
+`SQL` `SQL Server` `SQLite` `MySQL` `Cloudflare D1`
 
 **Cloud & delivery**  
-`Cloudflare Workers` `D1` `R2` `AWS` `Git` `Linux` `CI/CD`
+`Cloudflare Workers/R2` `AWS CodeCommit` `Git` `GitHub Actions` `Linux` `CI/CD`
 
-**AI & ML**  
+**Payments & integrations**  
+`PayPal` `Stripe Billing/Checkout` `Signed webhooks` `Clerk` `OAuth 2.0` `SFTP` `Dropbox`
+
+**Applied AI & ML**  
 `Python` `TensorFlow/Keras` `scikit-learn` `NLP`
+
+### Additional project & coursework practice
+
+- **Web:** PHP, Laravel, Blade, Vue, Express, Next.js, Astro, WordPress, Tailwind CSS
+- **Mobile & connected systems:** Flutter, Dart, Supabase, Arduino, MQTT
+- **Programming coursework:** Java, Java EE, JSP, Servlets, C, data structures, algorithms, assembly basics
+- **Developer tooling:** MCP, SQLite FTS5, PowerShell, Shell, WPF, FreeBSD
+
+These are technologies demonstrated by personal and university projects, not claims of specialist proficiency.
 
 ## 04 · Education & training
 
@@ -77,6 +92,7 @@ Automated migration of 15+ GitLab repositories to AWS CodeCommit using Git and A
 
 ### Software & libraries
 
+- [Open Source Projects Showcase](https://github.com/LoveDoLove/open-source-projects) — responsive edge-hosted repository catalogue with Markdown content negotiation and automated metadata updates.
 - [CommonUtilities](https://github.com/LoveDoLove/CS_CommonUtilities) — reusable C#/.NET 8 helpers for HTTP, data, scheduling and configuration. [NuGet package](https://www.nuget.org/packages/LoveDoLove.CommonUtilities/).
 - [Cloudflare Edge Commander](https://github.com/LoveDoLove/cloudflare-edge-commander) — Next.js/TypeScript control panel for DNS and network tools.
 - [VueXpressPro](https://github.com/LoveDoLove/VueXpressPro) — earlier Vue and Express starter template; [backend source](https://github.com/LoveDoLove/VueXpressPro-Backend).
@@ -96,6 +112,8 @@ Automated migration of 15+ GitLab repositories to AWS CodeCommit using Git and A
 ### Additional university coursework
 
  [Musical Instruments Management](https://github.com/LoveDoLove-School-Projects/Musical_Instruments) (Java EE/MySQL) · [ASUSHII Computer Accessories](https://github.com/LoveDoLove-School-Projects/ASUSHII_Web_Design) (HTML/CSS/JavaScript) · [UMT Bookstore POS](https://github.com/LoveDoLove-School-Projects/UMT-POS-SYSTEM) (C)
+
+Other academic projects include a Flutter/Supabase job management app, a Laravel classroom management system, a PHP/MySQL online shopping system, a PHP/Python/Arduino attendance project, and Java data structures and POS coursework. Private source repositories are not linked.
 
 [All personal repositories](https://github.com/LoveDoLove?tab=repositories) · [Public school projects](https://github.com/LoveDoLove-School-Projects)
 
