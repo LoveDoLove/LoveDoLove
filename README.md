@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/profile/engineering-banner.svg" alt="LoveDoLove — Chong Jun Xiang, software developer focused on full-stack and frontend development" width="100%" />
+  <img src="assets/profile/engineering-banner.svg" alt="LoveDoLove — Chong Jun Xiang, software developer focused on full-stack development" width="100%" />
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
 
 # Hi, I'm Chong Jun Xiang (LoveDoLove)
 
-**Software Developer | Full-Stack & Frontend Development**  
+**Software Developer | Full-Stack Development**  
 Kuala Lumpur, Malaysia · Open to software development opportunities
 
 Software Systems Development graduate from TAR UMT (2026). I build web applications with React, TypeScript and C#/.NET, with hands-on experience in payment integrations, cloud infrastructure troubleshooting and deployment automation.

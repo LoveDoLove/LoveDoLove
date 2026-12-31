@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="310" viewBox="0 0 1040 310" role="img" aria-labelledby="title desc">
   <title id="title">LoveDoLove — Chong Jun Xiang</title>
-  <desc id="desc">Software developer specializing in full-stack and frontend development. A stylized engineering graph represents interface, APIs, data and edge deployment.</desc>
+  <desc id="desc">Software developer focused on full-stack development. A stylized engineering graph represents interface, APIs, data and edge deployment.</desc>
   <defs>
     <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#081621"/><stop offset=".6" stop-color="#0c2531"/><stop offset="1" stop-color="#102f40"/></linearGradient>
     <linearGradient id="accent"><stop stop-color="#39eac2"/><stop offset="1" stop-color="#6ea8ff"/></linearGradient>
@@ -22,7 +22,7 @@
     <g font-family="system-ui, Segoe UI, Arial, sans-serif">
       <text x="40" y="116" font-size="63" font-weight="800" letter-spacing="-3" fill="#f3faff">LoveDoLove<tspan fill="#39eac2">.</tspan></text>
       <text x="43" y="154" font-size="25" font-weight="650" fill="#cff6f2" letter-spacing="0.2">Chong Jun Xiang</text>
-      <text x="43" y="190" font-size="19" font-weight="650" fill="#a9c6d4">Software Developer · Full-Stack &amp; Frontend</text>
+      <text x="43" y="190" font-size="19" font-weight="650" fill="#a9c6d4">Software Developer | Full-Stack Development</text>
       <text x="43" y="219" font-size="15" fill="#88a7b6">Building web products, developer tools and cloud systems.</text>
     </g>
     <g font-family="monospace" font-size="13" fill="#c3e6e9">
