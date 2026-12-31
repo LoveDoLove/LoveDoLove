@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="310" viewBox="0 0 1040 310" role="img" aria-labelledby="title desc">
+  <title id="title">LoveDoLove — Chong Jun Xiang</title>
+  <desc id="desc">Software developer specializing in full-stack and frontend development. A stylized engineering graph represents interface, APIs, data and edge deployment.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#081621"/><stop offset=".6" stop-color="#0c2531"/><stop offset="1" stop-color="#102f40"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#39eac2"/><stop offset="1" stop-color="#6ea8ff"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#26d8bb" stop-opacity=".15"/><stop offset="1" stop-color="#26d8bb" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#7cacc2" stroke-opacity=".11"/></pattern>
+    <clipPath id="clip"><rect width="1040" height="310" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1040" height="310" fill="url(#bg)"/>
+    <rect width="1040" height="310" fill="url(#grid)"/>
+    <ellipse cx="795" cy="142" rx="300" ry="220" fill="url(#glow)"/>
+    <path d="M0 305H1040M0 0H1040" stroke="url(#accent)" stroke-width="5"/>
+    <path d="M29 37V20h25M1011 37V20h-25M29 274v17h25M1011 274v17h-25" stroke="#56b8c4" stroke-opacity=".6" fill="none"/>
+    <g font-family="monospace" font-size="13" letter-spacing="2.1" fill="#9ab5c2">
+      <circle cx="42" cy="49" r="4" fill="#39eac2"/>
+      <text x="55" y="54">DEVELOPER PROFILE / MY</text>
+      <text x="1000" y="54" text-anchor="end">OPEN TO WORK</text>
+    </g>
+    <g font-family="system-ui, Segoe UI, Arial, sans-serif">
+      <text x="40" y="116" font-size="63" font-weight="800" letter-spacing="-3" fill="#f3faff">LoveDoLove<tspan fill="#39eac2">.</tspan></text>
+      <text x="43" y="154" font-size="25" font-weight="650" fill="#cff6f2" letter-spacing="0.2">Chong Jun Xiang</text>
+      <text x="43" y="190" font-size="19" font-weight="650" fill="#a9c6d4">Software Developer · Full-Stack &amp; Frontend</text>
+      <text x="43" y="219" font-size="15" fill="#88a7b6">Building web products, developer tools and cloud systems.</text>
+    </g>
+    <g font-family="monospace" font-size="13" fill="#c3e6e9">
+      <rect x="42" y="243" width="105" height="32" rx="6" fill="#0f3942" stroke="#3e8b89"/><text x="94.5" y="263" text-anchor="middle">REACT / TS</text>
+      <rect x="157" y="243" width="96" height="32" rx="6" fill="#0f3942" stroke="#3e8b89"/><text x="205" y="263" text-anchor="middle">C# / .NET</text>
+      <rect x="263" y="243" width="145" height="32" rx="6" fill="#0f3942" stroke="#3e8b89"/><text x="335.5" y="263" text-anchor="middle">CLOUD WORKERS</text>
+      <rect x="418" y="243" width="86" height="32" rx="6" fill="#0f3942" stroke="#3e8b89"/><text x="461" y="263" text-anchor="middle">AI / ML</text>
+    </g>
+    <g transform="translate(635 75)">
+      <g fill="none" stroke="#5fd4d0" stroke-width="2" stroke-opacity=".64">
+        <path d="M15 81h38l37-40h51M15 81h38l37 40h51M260 41h32l28 40h24M260 121h32l28-40"/>
+        <path d="M201 57v48" stroke-dasharray="4 5"/>
+      </g>
+      <circle cx="15" cy="81" r="9" fill="#123b46" stroke="#42e6c1" stroke-width="2.5"/>
+      <circle cx="15" cy="81" r="3.5" fill="#42e6c1"/>
+      <circle cx="344" cy="81" r="9" fill="#123b46" stroke="#6ea8ff" stroke-width="2.5"/>
+      <circle cx="344" cy="81" r="3.5" fill="#6ea8ff"/>
+      <g font-family="monospace" font-size="12" font-weight="600" letter-spacing="1">
+        <rect x="141" y="22" width="120" height="38" rx="8" fill="#0f3641" stroke="#46acb0"/>
+        <text x="201" y="46" text-anchor="middle" fill="#c4faf4">INTERFACE</text>
+        <rect x="141" y="102" width="120" height="38" rx="8" fill="#14364b" stroke="#6ea8ff"/>
+        <text x="201" y="126" text-anchor="middle" fill="#bcd9ff">API + DATA</text>
+        <text x="15" y="110" text-anchor="middle" fill="#80c2c0" font-size="10">BUILD</text>
+        <text x="344" y="110" text-anchor="middle" fill="#92b5e5" font-size="10">DEPLOY</text>
+        <path d="M22 167H331" stroke="#3b6676" stroke-width="1"/>
+        <text x="22" y="186" fill="#8eb1c0">PRODUCT  /  AUTOMATION  /  SYSTEMS</text>
+      </g>
+    </g>
+  </g>
+</svg>
