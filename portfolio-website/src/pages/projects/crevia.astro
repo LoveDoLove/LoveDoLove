@@ -1,0 +1,26 @@
+---
+import ProjectCase from "../../components/ProjectCase.astro";
+---
+<ProjectCase
+  slug="crevia"
+  title="CREVIA"
+  category="Independent product"
+  summary="A creator-first commerce and community platform, built around branded storefronts, creator workflows and a separate platform administration experience."
+  outcome="Public display site is deployed. Checkout, new Creator Pro subscriptions and payouts remain paused in Production. MYR and USD payment workflows have been exercised in Sandbox."
+  stack={["React", "TypeScript", "Hono", "Cloudflare Workers", "D1", "R2", "Clerk", "PayPal", "Stripe Billing"]}
+  context="Independent creators need a place to publish physical and digital products, manage orders and engage their existing audiences. I built a single bilingual application so creators do not need to assemble separate store, order and community tools."
+  decisions={[
+    { title: "One application, clear boundaries", detail: "React handles storefront and dashboard interactions; a Hono API on Workers validates requests, with D1 for structured data and R2 for public images and private product files." },
+    { title: "Authentication and digital delivery", detail: "Clerk identity is mapped to application users. Download access is granted after confirmed payment and revoked following confirmed refunds; private files are not exposed through the public product API." },
+    { title: "Separate commerce and subscriptions", detail: "PayPal handles platform product collection and creator settlement in Sandbox. Stripe Billing is kept separate for Creator Pro, while historical transactions remain reconcilable." },
+    { title: "Payment and payout safeguards", detail: "Signed events, idempotent processing, currency-specific ledgers, refund handling, holding periods and manual payout review reduce common consistency and settlement risks." },
+  ]}
+  evidence={[
+    "Public responsive storefronts, creator and administration interfaces, product publishing, account and community workflows are implemented.",
+    "Sandbox MYR and USD payment and payout flows were exercised, with signed event handling, refund reconciliation and digital-download revocation checks.",
+    "Production login and admin access were verified with real authorized sessions. Payment and payout flags remain off; Sandbox validation is not a claim of live payment readiness.",
+    "The repository is private. The public site is available to explore without a purchase.",
+  ]}
+  links={[{label:"Visit CREVIA",href:"https://crevia.lovedolove.hidns.co/"}]}
+  backAnchor="crevia"
+/>
