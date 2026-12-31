@@ -48,8 +48,26 @@ jobs:
             echo "::error::Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in repository Actions secrets."
             exit 1
           fi
-          pnpm exec wrangler deploy
-      - name: Verify published portfolio
+          set -o pipefail
+          pnpm exec wrangler deploy | tee "$RUNNER_TEMP/portfolio-deploy.log"
+      - name: Verify active Cloudflare deployment
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          curl --fail --silent --show-error --retry 5 --retry-delay 5 --max-time 60 https://portfolio.lovedolove.qzz.io/ -o /tmp/portfolio.html
-          grep -q 'Chong Jun Xiang' /tmp/portfolio.html
+          expected="$(sed -nE 's/^Current Version ID: ([0-9a-f-]+).*$/\1/p' "$RUNNER_TEMP/portfolio-deploy.log" | tail -n1)"
+          test -n "$expected"
+          curl --fail --silent --show-error --retry 3 --max-time 30 \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/portfolio-website/deployments" \
+            -o "$RUNNER_TEMP/portfolio-deployments.json"
+          python3 - "$expected" "$RUNNER_TEMP/portfolio-deployments.json" <<'PY'
+          import json, sys
+          expected, path = sys.argv[1:]
+          with open(path) as source:
+              data = json.load(source)
+          active = data["result"]["deployments"][0]["versions"]
+          if not data["success"] or not any(v["version_id"] == expected and v["percentage"] == 100 for v in active):
+              raise SystemExit("Expected Worker version is not serving 100% of traffic")
+          print(f"Verified active version: {expected}")
+          PY
