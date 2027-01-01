@@ -1,0 +1,28 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  image: string;
+  imageAlt: string;
+  kind?: "website" | "article";
+}
+const { title, description, canonical, image, imageAlt, kind = "website" } = Astro.props;
+---
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:site_name" content="Chong Jun Xiang | LoveDoLove" />
+<meta property="og:type" content={kind} />
+<meta property="og:locale" content="en_MY" />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={imageAlt} />

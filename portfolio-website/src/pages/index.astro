@@ -1,7 +1,8 @@
 ---
+import SocialMetadata from "../components/SocialMetadata.astro";
 const site = Astro.site.href;
-const title = "Chong Jun Xiang | Software Developer & Full-Stack Portfolio";
-const description = "Software development portfolio of Chong Jun Xiang (LoveDoLove), a TAR UMT graduate in Malaysia. Selected full-stack, frontend, .NET, cloud and machine learning projects.";
+const title = "Chong Jun Xiang (LoveDoLove) | Full-Stack Software Developer";
+const description = "Chong Jun Xiang (LoveDoLove), a software developer in Malaysia. Explore full-stack, React and .NET projects, technical case studies, experience and resume.";
 const links = {
   resume: "https://resume.lovedolove.qzz.io/",
   pdf: "https://resume.lovedolove.qzz.io/chong-jun-xiang-resume.pdf",
@@ -26,7 +27,7 @@ const coursework: {name:string;desc:string;stack:string[];href?:string}[] = [
 ];
 const engineering = [
   { id: "software", title: "Application development & libraries", subtitle: "Reusable software and practical applications beyond my flagship product.", items: [
-    { name: "Open Source Projects Showcase", badge: "Public web application", desc: "An edge-hosted repository catalogue with responsive HTML, Markdown content negotiation for agents and automated GitHub metadata syncing.", stack: ["JavaScript", "HTML", "CSS", "Cloudflare Workers", "GitHub Actions"], repo: "open-source-projects" },
+    { name: "Open Source Projects Showcase", badge: "Public web application", desc: "An edge-hosted repository catalogue with responsive HTML, Markdown content negotiation for agents and automated GitHub metadata syncing.", stack: ["JavaScript", "HTML", "CSS", "Cloudflare Workers", "GitHub Actions"], repo: "open-source-projects", extra: { label: "Live catalog", url: "https://lovedolove.qzz.io/" } },
     { name: "CommonUtilities", badge: "NuGet package", desc: "A modular .NET library for data conversion, HTTP, configuration, security helpers and scheduling.", stack: ["C#", ".NET 8"], repo: "CS_CommonUtilities", package: "https://www.nuget.org/packages/LoveDoLove.CommonUtilities/" },
     { name: "Cloudflare Edge Commander", badge: "Web application", desc: "A Next.js panel for managing zones, DNS records and network utilities through a server-side API proxy.", stack: ["Next.js", "TypeScript", "OpenNext"], repo: "cloudflare-edge-commander" },
     { name: "VueXpressPro", badge: "Starter template", desc: "An earlier frontend/backend starter project, split into a Vue frontend and modular Express backend.", stack: ["Vue", "Express", "Node.js"], repo: "VueXpressPro", extra: { label: "Backend source", url: "https://github.com/LoveDoLove/VueXpressPro-Backend" } },
@@ -77,20 +78,28 @@ const otherSkills = [
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={site} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://avatars.githubusercontent.com/u/67772009?v=4" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <SocialMetadata title={title} description={description} canonical={site} image={new URL("/social/portfolio.jpg", site).href} imageAlt="Chong Jun Xiang, software developer in Malaysia, alongside his portfolio portrait" />
     <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org", "@type": "Person", name: "Chong Jun Xiang",
-      alternateName: "LoveDoLove", url: site, jobTitle: "Software Developer",
-      alumniOf: { "@type": "CollegeOrUniversity", name: "Tunku Abdul Rahman University of Management and Technology" },
-      knowsAbout: ["React", "TypeScript", "C#", "ASP.NET Core", "Cloudflare Workers", "Machine Learning"],
-      sameAs: [links.github, links.linkedin],
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite", "@id": site + "#website", url: site,
+          name: "Chong Jun Xiang", alternateName: "LoveDoLove", inLanguage: "en",
+        },
+        {
+          "@type": "ProfilePage", "@id": site + "#profile", url: site,
+          name: title, description, isPartOf: { "@id": site + "#website" }, inLanguage: "en",
+          mainEntity: {
+            "@type": "Person", "@id": site + "#person", name: "Chong Jun Xiang",
+            alternateName: "LoveDoLove", url: site, jobTitle: "Software Developer",
+            description: "Software Systems Development graduate from TAR UMT, focused on full-stack and frontend software development.",
+            image: new URL("/portrait.webp", site).href,
+            alumniOf: { "@type": "CollegeOrUniversity", name: "Tunku Abdul Rahman University of Management and Technology" },
+            knowsAbout: ["React", "TypeScript", "C#", "ASP.NET Core", "Cloudflare Workers", "Machine Learning"],
+            sameAs: [links.github, links.linkedin, links.resume],
+          },
+        },
+      ],
     })} />
   </head>
   <body>

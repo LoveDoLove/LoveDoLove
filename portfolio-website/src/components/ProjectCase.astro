@@ -1,7 +1,9 @@
 ---
+import SocialMetadata from "./SocialMetadata.astro";
 interface Props {
   slug: string;
   title: string;
+  seoTitle: string;
   category: string;
   summary: string;
   outcome: string;
@@ -12,8 +14,31 @@ interface Props {
   links: { label: string; href: string }[];
   backAnchor: string;
 }
-const { slug, title, category, summary, outcome, stack, context, decisions, evidence, links, backAnchor } = Astro.props;
-const canonical = new URL('/projects/' + slug + '/', Astro.site).href;
+const { slug, title, seoTitle, category, summary, outcome, stack, context, decisions, evidence, links, backAnchor } = Astro.props;
+const home = Astro.site.href;
+const canonical = new URL('/projects/' + slug + '/', home).href;
+const pageTitle = seoTitle + " | Chong Jun Xiang";
+const shareImage = new URL("/social/" + slug + ".jpg", home).href;
+const shareAlt = title + " project case study by Chong Jun Xiang";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article", "@id": canonical + "#article", url: canonical,
+      mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+      isPartOf: { "@id": home + "#website" },
+      headline: title, description: summary, image: shareImage, inLanguage: "en",
+      author: { "@type": "Person", "@id": home + "#person", name: "Chong Jun Xiang", url: home },
+    },
+    {
+      "@type": "BreadcrumbList", "@id": canonical + "#breadcrumb",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Portfolio", item: home },
+        { "@type": "ListItem", position: 2, name: title, item: canonical },
+      ],
+    },
+  ],
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -23,21 +48,22 @@ const canonical = new URL('/projects/' + slug + '/', Astro.site).href;
   <meta name="theme-color" content="#f6f7f4" />
   <link rel="canonical" href={canonical} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <title>{title} | Chong Jun Xiang</title>
+  <title>{pageTitle}</title>
   <meta name="description" content={summary} />
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content={title + " | Chong Jun Xiang"} />
-  <meta property="og:description" content={summary} />
-  <meta property="og:url" content={canonical} />
+  <SocialMetadata title={pageTitle} description={summary} canonical={canonical} image={shareImage} imageAlt={shareAlt} kind="article" />
+  <meta property="article:author" content={home} />
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header><nav class="shell nav" aria-label="Main navigation"><a href="/" class="brand"><span class="mark" aria-hidden="true">CJ</span>Chong Jun Xiang</a><a href={`/#${backAnchor}`}>← Projects</a><a href="https://resume.lovedolove.qzz.io/">Resume</a></nav></header>
   <main id="main" class="shell">
     <section class="hero" aria-labelledby="title">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Portfolio</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
       <p class="eyebrow">{category} · Project case study</p>
       <h1 id="title">{title}<span>.</span></h1>
       <p class="summary">{summary}</p>
+      <p class="byline">By <a href="/">Chong Jun Xiang</a></p>
       <ul class="chips" aria-label="Technologies">{stack.map(item => <li>{item}</li>)}</ul>
       <div class="actions">{links.map((link,i) => <a class:list={["button",i===0?"primary":"secondary"]} href={link.href}>{link.label}</a>)}</div>
     </section>
@@ -62,7 +88,7 @@ const canonical = new URL('/projects/' + slug + '/', Astro.site).href;
   :root{--bg:#f6f7f4;--paper:#fff;--ink:#152a29;--muted:#536662;--line:#dce3dd;--accent:#126b50;--soft:#e8f2e9;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none}
   *{box-sizing:border-box}body{margin:0;line-height:1.65}a{color:var(--accent);text-decoration:none;font-weight:650}a:hover{text-decoration:underline;text-underline-offset:4px}a:focus-visible{outline:3px solid #e19431;outline-offset:4px;border-radius:4px}h1,h2,h3,p,ul{margin:0}.shell{max-width:1010px;margin:auto;padding-inline:32px}.skip{position:absolute;top:-80px;left:12px;background:white;padding:12px;z-index:5}.skip:focus{top:12px}
   header{border-bottom:1px solid var(--line);background:var(--bg)}.nav{min-height:78px;display:flex;gap:20px;align-items:center;justify-content:space-between;font-size:14px}.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink)}.mark{display:grid;place-items:center;width:40px;height:40px;background:var(--ink);color:#e6efcf;border-radius:9px;font-size:14px}
-  .hero{padding:64px 0 28px;border:0}.eyebrow{font-size:11px;text-transform:uppercase;font-weight:760;letter-spacing:.12em;color:var(--accent)}h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.065em;line-height:1.03;margin:17px 0;overflow-wrap:anywhere}h1 span{color:#57a776}.summary{font-size:19px;color:var(--muted);max-width:770px;line-height:1.65}.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin-top:20px}.chips li{background:var(--soft);border:1px solid #dce7dc;border-radius:5px;padding:4px 10px;color:#324c43;font-size:13px;font-weight:650}
+  .hero{padding:64px 0 28px;border:0}.breadcrumbs{display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:13px;color:var(--muted);margin-bottom:16px}.breadcrumbs a{font-weight:650}.byline{font-size:14px;color:var(--muted);margin-top:12px}.eyebrow{font-size:11px;text-transform:uppercase;font-weight:760;letter-spacing:.12em;color:var(--accent)}h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.065em;line-height:1.03;margin:17px 0;overflow-wrap:anywhere}h1 span{color:#57a776}.summary{font-size:19px;color:var(--muted);max-width:770px;line-height:1.65}.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin-top:20px}.chips li{background:var(--soft);border:1px solid #dce7dc;border-radius:5px;padding:4px 10px;color:#324c43;font-size:13px;font-weight:650}
   .actions,.bottom{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.button{min-height:46px;padding:11px 16px;display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:8px;font-size:14px;border:1px solid var(--line)}.button:hover{text-decoration:none}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover{background:#0d543d}.secondary{background:white;color:var(--ink)}.secondary:hover{background:var(--soft)}
   .status{border:1px solid #c9ddcd;border-radius:12px;background:var(--soft);padding:19px 22px;margin-bottom:18px}.status p+p{margin-top:7px;font-size:15px}main>section{padding:33px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(26px,4vw,39px);letter-spacing:-.04em;line-height:1.2;margin:9px 0 16px}.body-text,.evidence{max-width:800px;color:var(--muted);font-size:16px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cards article{border:1px solid var(--line);background:white;border-radius:12px;padding:20px;min-width:0}.number{font-size:12px;color:var(--accent);font-family:ui-monospace,monospace;font-weight:750}.cards h3{font-size:20px;letter-spacing:-.025em;line-height:1.3;margin:8px 0}.cards p{color:var(--muted);font-size:14px}.evidence{display:grid;gap:12px;padding-left:20px}.evidence li::marker{color:var(--accent)}.bottom{padding-bottom:34px}footer.shell{display:flex;flex-wrap:wrap;gap:16px;padding-block:24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
   @media(max-width:600px){.shell{padding-inline:18px}.nav{gap:8px;flex-wrap:wrap;padding-block:12px;font-size:12px}.brand{gap:7px}.mark{width:32px;height:32px}.nav>a{min-height:32px;display:inline-flex;align-items:center}.hero{padding-top:36px}.summary{font-size:16px}.cards{grid-template-columns:1fr}.status{padding:16px}.body-text,.evidence{font-size:15px}.button{font-size:13px}}
