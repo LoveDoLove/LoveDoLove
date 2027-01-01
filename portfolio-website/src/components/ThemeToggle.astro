@@ -1,0 +1,41 @@
+<button class="theme-toggle" data-theme-toggle type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme" hidden>
+  <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/></svg>
+  <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>
+</button>
+<script is:inline>
+  (() => {
+    const button = document.querySelector("[data-theme-toggle]");
+    if (!button) return;
+    const root = document.documentElement;
+    const key = "lovedolove.portfolio.theme";
+    const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    const themeColors = document.querySelectorAll('meta[name="theme-color"]');
+    const resolve = (preference) => preference === "system" ? (media?.matches ? "dark" : "light") : preference;
+    const apply = (preference) => {
+      const theme = resolve(preference);
+      root.dataset.themePreference = preference;
+      root.dataset.theme = theme;
+      button.setAttribute("aria-pressed", String(theme === "dark"));
+      button.title = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+      themeColors.forEach((meta) => meta.setAttribute("content", theme === "dark" ? "#101a18" : "#f6f7f4"));
+    };
+    apply(root.dataset.themePreference === "light" || root.dataset.themePreference === "dark" ? root.dataset.themePreference : "system");
+    button.addEventListener("click", () => {
+      const theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem(key, theme); } catch {}
+      apply(theme);
+    });
+    // System changes apply only until the visitor makes an explicit choice.
+    const systemChange = () => {
+      if (root.dataset.themePreference === "system") apply("system");
+    };
+    if (media?.addEventListener) media.addEventListener("change", systemChange);
+    else if (media?.addListener) media.addListener(systemChange);
+    window.addEventListener("storage", (event) => {
+      if (event.key === key || event.key === null) {
+        apply(event.newValue === "dark" || event.newValue === "light" ? event.newValue : "system");
+      }
+    });
+    button.hidden = false;
+  })();
+</script>

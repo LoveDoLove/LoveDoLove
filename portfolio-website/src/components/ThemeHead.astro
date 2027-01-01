@@ -1,0 +1,23 @@
+---
+import "../styles/theme.css";
+---
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f4" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101a18" />
+<script is:inline>
+  // Run before the body is painted: an explicit choice wins over the OS.
+  (() => {
+    const root = document.documentElement;
+    const key = "lovedolove.portfolio.theme";
+    let preference = "system";
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved === "light" || saved === "dark") preference = saved;
+    } catch {}
+    const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const theme = preference === "system" ? (systemDark ? "dark" : "light") : preference;
+    root.dataset.themePreference = preference;
+    root.dataset.theme = theme;
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute("content", theme === "dark" ? "#101a18" : "#f6f7f4"));
+  })();
+</script>
