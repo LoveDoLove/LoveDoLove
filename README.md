@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://portfolio.lovedolove.qzz.io/"><img src="assets/profile/portfolio.svg" alt="Portfolio" width="170" /></a>
+  <a href="https://lovedolove.hidns.co/"><img src="assets/profile/portfolio.svg" alt="Portfolio" width="170" /></a>
   <a href="https://resume.lovedolove.qzz.io/chong-jun-xiang-resume.pdf"><img src="assets/profile/resume.svg" alt="Download resume PDF" width="170" /></a>
   <a href="https://www.linkedin.com/in/chong-jun-xiang"><img src="assets/profile/linkedin.svg" alt="LinkedIn" width="170" /></a>
   <a href="mailto:v0130p5100cuboss@gmail.com"><img src="assets/profile/email.svg" alt="Contact by email" width="170" /></a>
@@ -16,13 +16,13 @@ Kuala Lumpur, Malaysia · Open to software development opportunities
 
 Software Systems Development graduate from TAR UMT (2026). I build web applications with React, TypeScript and C#/.NET, with hands-on experience in payment integrations, cloud infrastructure troubleshooting and deployment automation.
 
-[Portfolio](https://portfolio.lovedolove.qzz.io/) · [Web resume](https://resume.lovedolove.qzz.io/) · [Resume PDF](https://resume.lovedolove.qzz.io/chong-jun-xiang-resume.pdf) · [LinkedIn](https://www.linkedin.com/in/chong-jun-xiang)
+[Portfolio](https://lovedolove.hidns.co/) · [Web resume](https://resume.lovedolove.qzz.io/) · [Resume PDF](https://resume.lovedolove.qzz.io/chong-jun-xiang-resume.pdf) · [LinkedIn](https://www.linkedin.com/in/chong-jun-xiang)
 
 ## 01 · Featured engineering projects
 
 ### CREVIA — Creator commerce platform
 
-**Independent product** · [Live display](https://crevia.lovedolove.hidns.co/) · [Technical case study](https://portfolio.lovedolove.qzz.io/projects/crevia/)  
+**Independent product** · [Live display](https://crevia.lovedolove.hidns.co/) · [Technical case study](https://lovedolove.hidns.co/projects/crevia/)  
 Built creator storefronts, product and order management, bilingual dashboards, community tools and secure digital delivery. PayPal payment, refund and payout flows were validated in Sandbox; live transactions remain disabled.
 
 `React` `TypeScript` `Hono` `Cloudflare Workers` `D1` `R2` `Clerk`
@@ -41,7 +41,7 @@ Built creator storefronts, product and order management, bilingual dashboards, c
   Led development of the booking and payment modules.  
   *C#, ASP.NET Core, SQL, Stripe, AJAX*
 
-[Explore all portfolio projects](https://portfolio.lovedolove.qzz.io/#work)
+[Explore all portfolio projects](https://lovedolove.hidns.co/#work)
 
 ## 02 · Professional experience
 
@@ -99,8 +99,8 @@ Listed by the depth and relevance of demonstrable project experience, not as cla
 
 ### AI & developer tooling
 
-- [Veyra](https://github.com/LoveDoLove/Veyra) — local engineering memory for Claude Code and DeepSeek Harness with SQLite and evidence checks. [npm package](https://www.npmjs.com/package/@lovedolove/veyra) · [Case study](https://portfolio.lovedolove.qzz.io/projects/veyra/).
-- [Codebase Memory bridge](https://github.com/LoveDoLove/dsh-codebase-memory-mcp) — a DSH integration for the upstream codebase-memory-mcp project. [npm package](https://www.npmjs.com/package/@lovedolove/dsh-codebase-memory-mcp) · [Case study](https://portfolio.lovedolove.qzz.io/projects/dsh-codebase-memory-mcp/).
+- [Veyra](https://github.com/LoveDoLove/Veyra) — local engineering memory for Claude Code and DeepSeek Harness with SQLite and evidence checks. [npm package](https://www.npmjs.com/package/@lovedolove/veyra) · [Case study](https://lovedolove.hidns.co/projects/veyra/).
+- [Codebase Memory bridge](https://github.com/LoveDoLove/dsh-codebase-memory-mcp) — a DSH integration for the upstream codebase-memory-mcp project. [npm package](https://www.npmjs.com/package/@lovedolove/dsh-codebase-memory-mcp) · [Case study](https://lovedolove.hidns.co/projects/dsh-codebase-memory-mcp/).
 - [DSH Token Saver](https://github.com/LoveDoLove/dsh-token-saver) — tool-output trimming and configurable search-result compaction.
 
 ### Cloud & automation
@@ -136,4 +136,4 @@ Other academic projects include a Flutter/Supabase job management app, a Laravel
 </details>
 
 
-<p align="center"><strong>Always learning. Always building.</strong><br /> <a href="https://portfolio.lovedolove.qzz.io/">Explore my portfolio</a> · <a href="https://resume.lovedolove.qzz.io/">View my resume</a></p>
+<p align="center"><strong>Always learning. Always building.</strong><br /> <a href="https://lovedolove.hidns.co/">Explore my portfolio</a> · <a href="https://resume.lovedolove.qzz.io/">View my resume</a></p>
