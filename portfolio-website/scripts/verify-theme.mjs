@@ -52,9 +52,9 @@ for (const path of paths) {
   const button = html.match(/<button\b[^>]*data-theme-toggle[^>]*>/i)?.[0];
   assert.ok(button?.includes('type="button"') && button.includes('aria-label="Dark theme"') && button.includes('aria-pressed="false"') && button.includes("hidden"), "Native accessible toggle with hidden no-JS state");
   // Astro may inline the small shared theme stylesheet per route.
-  const inlineCSS = [...html.matchAll(/<style\\b[^>]*>([\\s\\S]*?)<\\/style>/gi)].map((m) => m[1]);
-  const externalCSS = [...html.matchAll(/<link\\b[^>]*>/gi)].map((m) => m[0]).filter((t) => t.includes('rel="stylesheet"')).map((t) => read(t.match(/href="([^"]+)"/)[1].replace(/^\\//, "")));
-  const css = inlineCSS.concat(externalCSS).join("\\n");
+  const inlineCSS = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]);
+  const externalCSS = [...html.matchAll(/<link\b[^>]*>/gi)].map((m) => m[0]).filter((t) => t.includes('rel="stylesheet"')).map((t) => read(t.match(/href="([^"]+)"/)[1].replace(/^\//, "")));
+  const css = inlineCSS.concat(externalCSS).join("\n");
   assert.match(css, /prefers-color-scheme:\s*dark/);
   assert.match(css, /data-theme=["']?dark["']?/);
   assert.match(css, /theme-toggle/);
